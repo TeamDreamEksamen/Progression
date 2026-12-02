@@ -30,7 +30,7 @@ jobs:
         run: dotnet build --no-restore --configuration Release
 
       - name: Kør tests
-        run: dotnet test --no-build --configuration Release --verbosity normal
+        run: dotnet test Progression.Tests/Progression.Tests.csproj --no-build --configuration Release --verbosity normal
       
     
   
