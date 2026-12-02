@@ -1,5 +1,6 @@
 ﻿namespace Progression.Model;
 
+//Repræsenterer en personlig rekord for et medlem
 public class PR
 {
     public string Øvelse { get; set; }

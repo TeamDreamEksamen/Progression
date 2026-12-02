@@ -2,6 +2,7 @@
 
 namespace Progression.Model;
 
+//Model som repræsenterer et fitness Mål som medlemmer kan registrere
 public class Mål
 {
     [Required]

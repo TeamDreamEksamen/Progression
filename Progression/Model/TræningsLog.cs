@@ -2,6 +2,7 @@
 
 namespace Progression.Model;
 
+//Repræsenterer en log som et medlem kan oprette
 public class TræningsLog
 {
     [Required]
