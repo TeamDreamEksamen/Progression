@@ -5,10 +5,11 @@ namespace Progression.Model;
 //Repræsenterer en log som et medlem kan oprette
 public class TræningsLog
 {
-    [Required]
-    private Guid LogId { get; set; }
-    private string Øvelse { get; set; }
-    private decimal Vægt { get; set; }
-    private DateTime Dato { get; set; }
-    private TræningsType Type { get; set; }
+    public Guid LogId { get; set; }
+    public string Øvelse { get; set; }
+    public decimal Vægt { get; set; }
+    public int Repetitioner { get; set; }
+    public DateTime Dato { get; set; }
+    public TræningsType Type { get; set; }
+    
 }

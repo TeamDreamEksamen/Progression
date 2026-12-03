@@ -4,6 +4,7 @@ using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 using Progression.ProgressionRepositories;
+using Progression.ProgressionServices;
 
 //Registrerer Guid som standardformat hos driveren
 BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
@@ -25,6 +26,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddSingleton<IProgressionRepository, ProgressionRepository>();
+builder.Services.AddSingleton<IProgressionService, ProgressionService>();
 
 var app = builder.Build();
 

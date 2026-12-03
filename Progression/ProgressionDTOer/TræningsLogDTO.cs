@@ -6,6 +6,6 @@ public record TræningsLogDTO(
     Guid LogId,
     string Øvelse,
     decimal Vægt,
-    int Repitioner,
+    int Repetitioner,
     DateTime Dato,
-    List<TræningsType> Type);
+    TræningsType Type);

@@ -5,6 +5,6 @@ namespace Progression.ProgressionDTOer;
 public record RegistrerTræningDTO(
     string Øvelse,
     decimal Vægt,
-    int Repitioner,
+    int Repetitioner,
     DateTime Dato,
-    List<TræningsType> Type);
+    TræningsType Type);
