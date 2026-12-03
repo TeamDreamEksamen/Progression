@@ -7,13 +7,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Progression", "Progression\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Progression.Tests", "Progression.Tests\Progression.Tests.csproj", "{9C30FD6A-D0A6-4753-B02D-537576E5040E}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{0EB3381F-66FD-48A2-A2EB-03BF17190F3C}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{710208CB-71F9-4D9E-96D5-7DCC108F41D8}"
-	ProjectSection(SolutionItems) = preProject
-		ProgressionCI.yml = ProgressionCI.yml
-	EndProjectSection
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -53,6 +46,5 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{710208CB-71F9-4D9E-96D5-7DCC108F41D8} = {0EB3381F-66FD-48A2-A2EB-03BF17190F3C}
 	EndGlobalSection
 EndGlobal
