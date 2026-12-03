@@ -40,7 +40,7 @@ ScaffoldingReadMe.txt
 .env
 
 # Appsettings with connection string to mongo
-Progression/appsettings.Development.json
+appsettings.Development.json
 
 # Others
 ~$*
