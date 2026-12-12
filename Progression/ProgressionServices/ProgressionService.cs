@@ -1,4 +1,6 @@
-﻿using Progression.ProgressionDTOer;
+﻿using Progression.MessageEvents;
+using Progression.MessageProducer;
+using Progression.ProgressionDTOer;
 using Progression.Model;
 using Progression.ProgressionRepositories;
 
@@ -9,10 +11,12 @@ public class ProgressionService : IProgressionService
 {
    
     private readonly IProgressionRepository _progressions;
+    private readonly IRabbitMQProducer _producer;
 
-    public ProgressionService(IProgressionRepository progressions)
+    public ProgressionService(IProgressionRepository progressions,  IRabbitMQProducer producer)
     {
         _progressions = progressions;
+        _producer = producer;
     }
     
     
@@ -59,6 +63,8 @@ public class ProgressionService : IProgressionService
             await _progressions.OpretProgressionAsync(progression);
         else
             await _progressions.OpdaterProgressionAsync(progression);
+
+        await _producer.PublishAsync(new TræningsLogOprettet(log.LogId, medlemsId, log.Dato), "progression-events", "progression.TræningsLogOprettet");
 
         return TilDto(log);
         
