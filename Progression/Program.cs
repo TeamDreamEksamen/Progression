@@ -3,14 +3,35 @@ using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
+using Progression.MessageProducer;
 using Progression.ProgressionRepositories;
 using Progression.ProgressionServices;
+using RabbitMQ.AMQP.Client;
+using RabbitMQ.AMQP.Client.Impl;
 
 //Registrerer Guid som standardformat hos driveren
 BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
 
 var builder = WebApplication.CreateBuilder(args);
 
+//RabbitMQ opsættelse
+ConnectionSettings settings = ConnectionSettingsBuilder.Create()
+    .Uri(new Uri(builder.Configuration["RabbitMQ:BrokerUri"]))
+    .ContainerId("tutorial-send")
+    .Build();
+
+
+IEnvironment environment = AmqpEnvironment.Create(settings);
+IConnection connection = await environment.CreateConnectionAsync();
+
+IManagement management = connection.Management();
+IQueueSpecification queue = management.Queue("ProgressionQueue").Type(QueueType.QUORUM);
+await queue.DeclareAsync();
+
+
+builder.Services.AddSingleton<IRabbitMQProducer, RabbitMQProducer>();
+builder.Services.AddSingleton(connection);
+//MongoDB opsættelse
 var connectionString = builder.Configuration["MongoDb:ConnectionString"]
                        ?? throw new InvalidOperationException("MongoDb ConnectionString er ikke konfigureret");
 var databaseName = builder.Configuration["MongoDb:DatabaseName"] 
