@@ -20,13 +20,24 @@ ConnectionSettings settings = ConnectionSettingsBuilder.Create()
     .ContainerId("tutorial-send")
     .Build();
 
-
+//Opretter køen ProgressionQueue
 IEnvironment environment = AmqpEnvironment.Create(settings);
 IConnection connection = await environment.CreateConnectionAsync();
 
 IManagement management = connection.Management();
 IQueueSpecification queue = management.Queue("ProgressionQueue").Type(QueueType.QUORUM);
 await queue.DeclareAsync();
+
+//Binding til progression
+await management.Exchange("progression-events")
+    .Type(ExchangeType.TOPIC)
+    .DeclareAsync();
+
+await management.Binding()
+    .SourceExchange("progression-events")
+    .DestinationQueue("ProgressionQueue")
+    .Key("progression.*")
+    .BindAsync();
 
 
 builder.Services.AddSingleton<IRabbitMQProducer, RabbitMQProducer>();
