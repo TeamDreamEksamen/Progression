@@ -51,7 +51,8 @@ public class ProgressionService : IProgressionService
             LogId = Guid.NewGuid(),
             Øvelse = dto.Øvelse,
             Vægt = dto.Vægt,
-            Repetitioner = dto.Repetitioner,
+            Gentagelser = dto.Gentagelser,
+            Sæt = dto.Sæt,
             Dato = dto.Dato,
             Type = dto.Type
         };
@@ -98,7 +99,8 @@ public class ProgressionService : IProgressionService
 
         log.Øvelse = dto.Øvelse;
         log.Vægt = dto.Vægt;
-        log.Repetitioner = dto.Repetitioner;
+        log.Gentagelser = dto.Gentagelser;
+        log.Sæt = dto.Sæt;
         log.Dato = dto.Dato;
         log.Type = dto.Type;
 
@@ -111,7 +113,8 @@ public class ProgressionService : IProgressionService
         LogId: l.LogId,
         Øvelse: l.Øvelse,
         Vægt: l.Vægt,
-        Repetitioner: l.Repetitioner,
+        Gentagelser: l.Gentagelser,
+        Sæt: l.Sæt,
         Dato: l.Dato,
         Type: l.Type
     );
