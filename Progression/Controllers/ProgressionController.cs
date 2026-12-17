@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Progression.ProgressionDTOer;
 using Progression.ProgressionServices;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Progression.Controllers;
 
-
+[Authorize]
 [ApiController]
 [Route("[controller]")]
 public class ProgressionController : ControllerBase
@@ -48,7 +49,10 @@ public class ProgressionController : ControllerBase
         var log = await _progressionService.OpdaterTræningslogAsync(logId, medlemsId, dto);
         if (log == null)
         {
-            _logger.LogWarning($"Log med Id: {log.LogId} ikke fundet");
+            _logger.LogWarning(
+                "Log med Id: {LogId} blev ikke fundet", logId);
+
+            return NotFound();
         }
         _logger.LogInformation($"Log: {log.LogId} opdateret af medlem: {medlemsId}");
         return Ok(log);

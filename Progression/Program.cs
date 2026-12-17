@@ -10,6 +10,9 @@ using Progression.ProgressionRepositories;
 using Progression.ProgressionServices;
 using RabbitMQ.AMQP.Client;
 using RabbitMQ.AMQP.Client.Impl;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 //Registrerer Guid som standardformat hos driveren
 BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
@@ -25,7 +28,9 @@ try
 {
 //RabbitMQ opsættelse
     ConnectionSettings settings = ConnectionSettingsBuilder.Create()
-        .Uri(new Uri(builder.Configuration["RabbitMQ:BrokerUri"]))
+        .Uri(new Uri(builder.Configuration["RabbitMQ:BrokerUri"]
+                     ?? throw new InvalidOperationException(
+                         "RabbitMQ:BrokerUri mangler i konfigurationen")))
         .ContainerId("tutorial-send")
         .Build();
 
@@ -72,6 +77,54 @@ try
     //NLog services
     builder.Logging.ClearProviders();
     builder.Host.UseNLog();
+    
+    // ---------- JWT Authentication ----------
+
+    var jwtKey = builder.Configuration["JwtSettings:Key"]
+                 ?? throw new InvalidOperationException(
+                     "JwtSettings:Key mangler i konfigurationen.");
+
+    if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
+    {
+        throw new InvalidOperationException(
+            "JWT-nøglen skal være mindst 32 bytes.");
+    }
+
+    var jwtIssuer = builder.Configuration["JwtSettings:Issuer"]
+                    ?? throw new InvalidOperationException(
+                        "JwtSettings:Issuer mangler.");
+
+    var jwtAudience = builder.Configuration["JwtSettings:Audience"]
+                      ?? throw new InvalidOperationException(
+                          "JwtSettings:Audience mangler.");
+
+    builder.Services
+        .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(options =>
+        {
+            options.MapInboundClaims = false;
+
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = jwtIssuer,
+
+                ValidateAudience = true,
+                ValidAudience = jwtAudience,
+
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero,
+
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(jwtKey)),
+
+                RoleClaimType = "role",
+                NameClaimType = "name"
+            };
+        });
+
+    builder.Services.AddAuthorization();
 
     var app = builder.Build();
 
@@ -82,6 +135,8 @@ try
     }
 
     app.UseHttpsRedirection();
+    
+    app.UseAuthentication();
 
     app.UseAuthorization();
 
